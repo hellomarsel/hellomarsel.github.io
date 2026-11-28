@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script>
+      (function() {
+        var muteScriptError = function(msg) {
+          // No verified benign errors are currently allowlisted.
+          // Do not hide generic Script error, cross-origin or auth failures.
+          var expectedErrors = [];
+          return typeof msg === 'string' && expectedErrors.indexOf(msg) !== -1;
+        };
+
+        window.addEventListener('error', function(event) {
+          if (event && (muteScriptError(event.message) || (event.error && muteScriptError(event.error.message)))) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(event) {
+          if (event && event.reason) {
+            var reasonStr = event.reason instanceof Error ? event.reason.message : String(event.reason);
+            if (muteScriptError(reasonStr)) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }
+        }, true);
+
+        var originalOnError = window.onerror;
+        window.onerror = function(message, source, lineno, colno, error) {
+          var msgStr = typeof message === 'string' ? message : (message && message.message);
+          if (muteScriptError(msgStr)) {
+            console.warn("Known expected browser error:", message);
+            return true;
+          }
+          if (originalOnError) {
+            return originalOnError.apply(this, arguments);
+          }
+          return false;
+        };
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/logo.svg" />
+    <link rel="preload" href="/assets/fonts/Inter/Inter_24pt-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Inter/Inter_24pt-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Hello, Marsel`</title>
+    <meta name="description" content="Creative developer specializing in high-end digital experiences." />
+    <script type="module" crossorigin src="/assets/index-DN_J6Ytm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-AeocbHpr.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
