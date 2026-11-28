@@ -1,0 +1,34 @@
+.contact-playground { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.contact-playground-top { --control-stroke: var(--control-stroke-neutral); display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 12px; margin: max(12px, calc(var(--contact-inset) * .65)) max(16px, var(--contact-inset)) 0; }
+.contact-playground-top button { color: #aaa; }
+.contact-playground-top button:hover { color: #111; }
+.contact-playground-top button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.contact-physics-stage { position: relative; flex: 1; min-height: 0; margin: 0 10px 10px; overflow: hidden; isolation: isolate; touch-action: pan-y; }
+.contact-piece { visibility: hidden; position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; border-radius: 22px; font-weight: 500; letter-spacing: -.035em; user-select: none; touch-action: none;  border: 1px solid var(--piece-stroke); box-shadow: inset 0 1px 1px rgb(255 255 255 / .12); cursor: none; }
+.contact-piece span, .contact-piece img { pointer-events: none; }
+.contact-piece--red { --piece-stroke: #8b0015; background: #b3001b; color: #fff; }
+.contact-piece--blue { --piece-stroke: #315baa; background: #4778cf; color: #f3f7ff; }
+.contact-piece--metal { --piece-stroke: #737d8b; background: linear-gradient(125deg, #858c98 0%, #cbd0d8 18%, #f7f8fa 36%, #a0a7b2 49%, #e7eaf0 66%, #bbc1cb 82%, #89919e 100%); color: #242832; box-shadow: inset 0 1px 2px #fff9, inset 0 -1px 2px #3b43554d; }
+.contact-piece--cream { --piece-stroke: #cfa145; background: #ffce6a; color: #493414; }
+.contact-piece--yellow { --piece-stroke: #7150a8; background: #936dcc; color: #faf4ff; }
+.contact-piece--teal { --piece-stroke: #207565; background: #319680; color: #f0fff7; }
+.contact-piece--plum { --piece-stroke: #a23d71; background: #c75a90; color: #fff1f8; }
+.contact-piece--ice { --piece-stroke: #90b94e; background: #c2e87c; color: #33481c; }
+.contact-piece--logo { background: transparent; border: 0; border-radius: 50%; overflow: hidden; box-shadow: none; }
+.contact-piece--logo-mark { width: 100%; height: 100%; object-fit: cover;  }
+.contact-piece--circle { border-radius: 50%; }
+.contact-physics-stage[data-state='pending'] .contact-piece { visibility: hidden; }
+.contact-physics-stage[data-state='fallback'] { display: flex; align-content: end; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; }
+.contact-physics-stage[data-state='fallback'] .contact-piece { position: static; padding: 12px 20px; }
+.contact-physics-stage[data-state='fallback'] .contact-piece--logo { width: 64px; height: 64px; padding: 0; }
+.contact-physics-stage[data-dragging='true'], .contact-physics-stage[data-dragging='true'] * { cursor: none; }
+.contact-piece-file { width: 100%; padding-inline: 12px; display: flex; flex-direction: column; gap: 7px; }
+.contact-piece-file i { font-style: normal; font-size: .48em; letter-spacing: .12em; border-bottom: 1px solid currentColor; padding-bottom: 5px; opacity: .6; }
+.contact-piece-file > span { font-size: .78em; text-align: center; white-space: nowrap; }
+.contact-piece > span { white-space: nowrap; }
+.contact-piece--artwork { background: transparent; border: 0; box-shadow: none; }
+.contact-piece-artwork { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 767px) { .contact-physics-stage { contain: layout paint style; } }
+@media (prefers-reduced-motion: reduce) { .contact-piece { cursor: default !important; will-change: auto; } }
+
+.contact-physics-stage[data-state="fallback"] .contact-piece { visibility: visible; }

@@ -1,116 +1,84 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // ===============================================================
-    // Assumed Data Model
-    // ===============================================================
-    //
-    // Collection: contact_requests
-    // Document ID: {requestId}
-    // Fields:
-    //   - name: string (required, 1-100 chars)
-    //   - email: string (required, valid email format)
-    //   - projectType: string (required)
-    //   - budget: string (required)
-    //   - message: string (required, 1-2000 chars)
-    //   - createdAt: timestamp (required)
-    //
-    // Collection: projects
-    // Document ID: {projectId}
-    // Fields:
-    //   - title: string
-    //   - category: string
-    //   - image: string
-    //   - link: string
-    //   - order: number
-    //   - updatedAt: timestamp (optional)
-    //
-    // Collection: dribbble_projects
-    // Document ID: {projectId}
-    // Fields:
-    //   - title: string
-    //   - category: string
-    //   - image: string
-    //   - link: string
-    //   - order: number
-    //   - updatedAt: timestamp (optional)
-    //
-    // ===============================================================
-
-    // ===============================================================
-    // Helper Functions
-    // ===============================================================
-    
-    function isAuthenticated() {
-      return request.auth != null;
-    }
-
     function isAdmin() {
-      return isAuthenticated() && request.auth.token.email == "marselspace@gmail.com";
+      return request.auth != null
+        && request.auth.token.email == "marselspace@gmail.com"
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == "google.com";
     }
 
-    function isValidEmail(email) {
-      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
-    }
-
+    // Keep these patterns identical to src/lib/portfolio.ts.
+    // HTTPS hosts: plain ASCII DNS, IPv4, or bracketed IPv6; no credentials.
     function isSafeUrl(url) {
-      // Matches http://, https://, or relative paths like /something
-      return url is string && url.matches("^(https?://.*|/.*)$");
+      let https = "https://(?:(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)*[A-Za-z](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.?|(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|\\[(?:(?:[A-Fa-f0-9]{1,4}:){7}[A-Fa-f0-9]{1,4}|(?:[A-Fa-f0-9]{1,4}:){1,7}:|(?:[A-Fa-f0-9]{1,4}:){1,6}:[A-Fa-f0-9]{1,4}|(?:[A-Fa-f0-9]{1,4}:){1,5}(?::[A-Fa-f0-9]{1,4}){1,2}|(?:[A-Fa-f0-9]{1,4}:){1,4}(?::[A-Fa-f0-9]{1,4}){1,3}|(?:[A-Fa-f0-9]{1,4}:){1,3}(?::[A-Fa-f0-9]{1,4}){1,4}|(?:[A-Fa-f0-9]{1,4}:){1,2}(?::[A-Fa-f0-9]{1,4}){1,5}|[A-Fa-f0-9]{1,4}:(?:(?::[A-Fa-f0-9]{1,4}){1,6})|:(?:(?::[A-Fa-f0-9]{1,4}){1,7}|:))\\])(?::(?:[0-9]{1,4}|[0-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?(?:[/?#][\\s\\S]*)?";
+      let local = "/(?:[^/][\\s\\S]*)?";
+      return url is string
+        && url.matches("^[^\\\\\\x00-\\x1F\\x7F-\\x9F]*$")
+        && !url.matches("^https://([^/?#]*\\.)?[xX][nN]--[^/?#]*([/?#][\\s\\S]*)?$")
+        && url.matches('^(' + https + '|' + local + ')$');
     }
 
     function isSafeImageUrl(url) {
-      // Matches http://, https://, data:image/, or relative paths
-      return url is string && url.matches("^(https?://.*|data:image/.*|/.*)$");
+      return url is string && (isSafeUrl(url)
+        || (url.matches("^data:image/(webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$")
+          && url.split(',')[1].size() % 4 == 0));
+    }
+
+    function validGalleryItem(items, index) {
+      return items.size() <= index || (items[index] is string
+        && items[index].size() <= 1000000 && isSafeImageUrl(items[index]));
+    }
+
+    function galleryItemSize(items, index) {
+      return items.size() <= index ? 0 : items[index].size();
+    }
+
+    function isValidGallery(data) {
+      return !('gallery' in data) || (data.gallery is list && data.gallery.size() <= 12
+        && validGalleryItem(data.gallery, 0) && validGalleryItem(data.gallery, 1)
+        && validGalleryItem(data.gallery, 2) && validGalleryItem(data.gallery, 3)
+        && validGalleryItem(data.gallery, 4) && validGalleryItem(data.gallery, 5)
+        && validGalleryItem(data.gallery, 6) && validGalleryItem(data.gallery, 7)
+        && validGalleryItem(data.gallery, 8) && validGalleryItem(data.gallery, 9)
+        && validGalleryItem(data.gallery, 10) && validGalleryItem(data.gallery, 11)
+        && data.image.size()
+          + galleryItemSize(data.gallery, 0) + galleryItemSize(data.gallery, 1)
+          + galleryItemSize(data.gallery, 2) + galleryItemSize(data.gallery, 3)
+          + galleryItemSize(data.gallery, 4) + galleryItemSize(data.gallery, 5)
+          + galleryItemSize(data.gallery, 6) + galleryItemSize(data.gallery, 7)
+          + galleryItemSize(data.gallery, 8) + galleryItemSize(data.gallery, 9)
+          + galleryItemSize(data.gallery, 10) + galleryItemSize(data.gallery, 11) <= 900000);
     }
 
     function isValidProject(data) {
-      return data.keys().hasAll(['title', 'category', 'image', 'link', 'order']) &&
-             data.keys().hasOnly(['title', 'category', 'image', 'link', 'order', 'updatedAt']) &&
-             data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
-             data.category is string && data.category.size() > 0 && data.category.size() <= 100 &&
-             data.image is string && data.image.size() > 0 && data.image.size() <= 1000000 &&
-             isSafeImageUrl(data.image) &&
-             data.link is string && data.link.size() > 0 && data.link.size() <= 2000 &&
-             isSafeUrl(data.link) &&
-             data.order is number &&
-             (!('updatedAt' in data) || data.updatedAt == request.time);
-    }
-
-    // ===============================================================
-    // Rules
-    // ===============================================================
-
-    match /contact_requests/{requestId} {
-      // Direct client creation is fully disabled (must go through server API /api/contact)
-      allow create: if false;
-      
-      // Only admins can read or manage contact requests
-      allow read, update, delete: if isAdmin();
+      return data.keys().hasAll(['title', 'category', 'image', 'link', 'order'])
+        && data.keys().hasOnly(['title', 'category', 'image', 'link', 'order', 'updatedAt', 'description', 'gallery', 'featured'])
+        && (!('description' in data) || (data.description is string && data.description.size() <= 4000))
+        && (!('featured' in data) || data.featured is bool)
+        && isValidGallery(data)
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.category is string && data.category.size() > 0 && data.category.size() <= 100
+        && data.image is string && data.image.size() > 0 && data.image.size() <= 1000000
+        && isSafeImageUrl(data.image)
+        && data.link is string && data.link.size() <= 2000
+        && (data.link == '' || isSafeUrl(data.link))
+        && data.order is int && data.order >= 0 && data.order <= 10000
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
     match /projects/{projectId} {
-      // Anyone can read projects
       allow read: if true;
-      // Only admins can manage projects
       allow create, update: if isAdmin() && isValidProject(request.resource.data);
       allow delete: if isAdmin();
     }
 
     match /dribbble_projects/{projectId} {
-      // Anyone can read dribbble projects
       allow read: if true;
-      // Only admins can manage dribbble projects
       allow create, update: if isAdmin() && isValidProject(request.resource.data);
       allow delete: if isAdmin();
     }
 
-    match /users/{userId} {
-      allow read: if isAuthenticated() && request.auth.uid == userId;
-      allow create, update: if isAuthenticated() && request.auth.uid == userId && 
-                            request.resource.data.role == 'client';
-    }
-
-    // Explicit deny-all for any other collections
     match /{document=**} {
       allow read, write: if false;
     }

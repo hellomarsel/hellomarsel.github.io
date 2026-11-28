@@ -1,0 +1,187 @@
+/* Keep the standard declaration last so CSS optimization preserves both browser variants. */
+/* Floating navigation; the mobile drawer keeps its existing layout. */
+.navigation-label { clip-path: inset(-2px -4px); position: relative; display: inline-grid; align-items: center; z-index: 1; }
+.navigation-label-measure { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
+.navigation-label-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+
+.desktop-navigation-shell {
+  --navigation-surface: var(--interface-surface);
+  --navigation-border: rgb(255 255 255 / .18);
+  --navigation-shadow: none;
+  position: fixed;
+  top: 22px;
+  left: 0;
+  right: 0;
+  z-index: 130;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid var(--navigation-border);
+  border-radius: 999px;
+  background: var(--navigation-surface);
+  -webkit-backdrop-filter: var(--interface-blur);
+  backdrop-filter: var(--interface-blur);
+  box-shadow: var(--navigation-shadow);
+  pointer-events: auto;
+  transition: background var(--motion-hover) var(--ease-out) , border-color var(--motion-hover) var(--ease-out) , box-shadow var(--motion-hover) var(--ease-out) ;
+  
+}
+
+.desktop-navigation-shell.is-scrolled {
+  --navigation-surface: rgb(var(--surface-rgb) / 64%);
+  --navigation-border: rgb(255 255 255 / .12);
+  --navigation-shadow: none;
+}
+
+.desktop-navigation-logo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 9%);
+  transition: background var(--motion-hover) var(--ease-out) ;
+  
+}
+
+.desktop-navigation-logo img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transition: transform var(--motion-hover) var(--ease-out) ;
+  
+}
+
+.desktop-navigation-logo:hover { background: rgb(255 255 255 / 16%); }
+.desktop-navigation-logo:hover img { transform: rotate(-14deg); }
+.desktop-navigation-divider { width: 1px; height: 18px; background: rgb(255 255 255 / 13%); }
+.desktop-navigation-links { position: relative; display: flex; align-items: center; gap: 2px; isolation: isolate; }
+
+.desktop-navigation-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: rgb(255 255 255 / 65%);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--motion-hover) var(--ease-out) ;
+  
+}
+
+.desktop-navigation-link[data-highlighted="true"],
+.desktop-navigation-link[aria-current="location"],
+.desktop-navigation-link:hover, .desktop-navigation-link:focus-visible { color: white; }
+.desktop-navigation-highlight { position: absolute; left: 0; top: 0; height: 100%; border-radius: 999px; pointer-events: none; background: rgb(255 255 255 / 13%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%); }
+
+.desktop-navigation-language {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0;
+  border-radius: 999px;
+  color: rgb(255 255 255 / 65%);
+  font-size: 11px;
+  font-weight: 500;
+  transition: color var(--motion-hover) var(--ease-out) , background var(--motion-hover) var(--ease-out) ;
+  
+}
+
+.desktop-navigation-language:hover { color: white; background: rgb(255 255 255 / 8%); }
+.navigation-notice-anchor { position: absolute; top: calc(100% + 12px); left: 50%; width: 0; pointer-events: none; }
+.navigation-language-notice { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; width: max-content; gap: 8px; padding: 10px 16px; border: 1px solid var(--navigation-border); border-radius: 999px; background: var(--navigation-surface); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); box-shadow: var(--navigation-shadow); color: #bbb; font-size: 13px; line-height: 20px; white-space: nowrap; }
+.navigation-language-notice strong { color: #fff; font-weight: 500; }
+.navigation-language-notice { position: absolute; top: 0; left: 0; }
+.navigation-language-flag { display: block; width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+.desktop-navigation-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #18181a;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid #fff;
+  transition: background var(--motion-hover) var(--ease-out) , color var(--motion-hover) var(--ease-out) , border-color var(--motion-hover) var(--ease-out) ;
+  
+}
+
+.desktop-navigation-contact:hover { background: transparent; color: #fff; border-color: var(--control-stroke); }
+
+.mobile-navigation-shell { position: fixed; top: calc(16px + env(safe-area-inset-top)); bottom: auto; left: 0; right: 0; z-index: 130; display: flex; justify-content: center; padding-inline: 16px; pointer-events: none; }
+.mobile-navigation-shell::before { content: ''; position: fixed; inset: auto 0 0; height: calc(130px + env(safe-area-inset-bottom)); z-index: -1; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / .42), rgb(0 0 0 / .18) 48%, transparent); opacity: 0;  }
+.mobile-navigation-shell[data-placement='bottom'][data-menu-open='false']::before { opacity: 1; }
+.mobile-navigation { --control-stroke: var(--control-stroke-neutral); display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 7px; border: 1px solid var(--control-stroke); border-radius: 999px; background: var(--interface-surface); -webkit-backdrop-filter: var(--interface-blur); backdrop-filter: var(--interface-blur); pointer-events: auto; }
+.mobile-navigation-toggle { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: #fff; transition: background var(--motion-hover) var(--ease-out) ;  }
+.mobile-navigation-toggle:active { background: rgb(255 255 255 / 12%); }
+.mobile-navigation :is(a, button):focus-visible { outline: none; box-shadow: inset 0 0 0 1px #ffffff80; }
+.mobile-navigation-shell[data-placement='bottom'] { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); }
+.mobile-navigation .desktop-navigation-logo:hover img { transform: none; }
+.mobile-navigation .desktop-navigation-logo:active img { transform: scale(.94); }
+.mobile-navigation .desktop-navigation-logo:hover { background: rgb(255 255 255 / 9%); }
+@media (min-width: 768px) { .mobile-navigation-shell { display: none; } }
+
+.mobile-menu-layer { position: fixed; inset: 0 auto auto 0; margin: 0; padding: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; background: transparent; color: #fff; overflow: hidden; overscroll-behavior: none; }
+.mobile-menu-layer::backdrop { background: transparent; }
+.mobile-menu-drawer, .mobile-menu-backdrop { display: none; }
+@media (max-width: 767px) {
+  .mobile-menu-backdrop { display: block; position: absolute; inset: 0; z-index: 399; background: rgb(var(--surface-rgb) / 60%); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
+  .mobile-menu-drawer {
+    position: absolute; inset: 0 auto auto 0; width: 100%; z-index: 400;
+    /* Fill the live dialog height as Chrome's bottom toolbar shows/hides.
+       Keep font sizes and small gaps on svh; the link rows share extra room. */
+    height: 100%;
+    display: flex; flex-direction: column;
+    padding: 20px clamp(24px, 8.2vw, 36px) 20px; overflow: hidden;
+  }
+  .mobile-menu-toolbar { display: flex; align-items: center; justify-content: space-between; flex: 0 0 44px; }
+  .mobile-menu-brand { display: grid; place-items: center; width: 44px; height: 44px; }
+  .mobile-menu-brand img { width: 36px; height: 36px; object-fit: contain; }
+  .mobile-menu-close { padding: 0; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; }
+  .mobile-menu-content { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; padding-top: clamp(12px, 5.5svh, 40px); }
+  .mobile-menu-links { width: 100%; flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(6, 1fr); }
+  .mobile-menu-links a { display: flex; align-items: center; font-size: clamp(26px, min(10.8vw, 6.2svh), 44px); line-height: 1; letter-spacing: -.09em; font-weight: 700; }
+  .mobile-menu-request { display: inline-flex; align-items: center; gap: 16px; flex-shrink: 0; margin-top: clamp(12px, 2.8svh, 24px); padding: 10px 24px; min-height: clamp(48px, 8.5svh, 62px); border: 1px solid var(--control-stroke); border-radius: 999px; background: transparent; color: #fff; }
+  .mobile-menu-request > span { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+  .mobile-menu-request > i { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border: 1px solid var(--control-stroke); border-radius: 50%; font-style: normal; }
+  .mobile-menu-footer { flex-shrink: 0; width: 100%; margin-top: clamp(12px, 4svh, 30px); }
+  .mobile-menu-socials { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-bottom: clamp(8px, 2.5svh, 18px); }
+  .mobile-menu-social { display: grid; place-items: center; min-height: 44px; color: #fff; }
+  .mobile-menu-socials img { filter: brightness(0) invert(1); }
+  .mobile-menu-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(8px, 2.5svh, 18px); border-top: 1px solid var(--control-stroke); }
+  .mobile-menu-language { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 12px; color: #aaa; }
+  .mobile-menu-meta > span { font-size: 11px; letter-spacing: .06em; color: #888; }
+  html:not([data-mobile-overlay='true']) .mobile-menu-drawer { pointer-events: none; }
+  .mobile-menu-backdrop { pointer-events: none; }
+  html[data-mobile-overlay='true'] .animate-marquee, html[data-mobile-overlay='true'] .animate-marquee-fast { animation-play-state: paused; }
+}
+
+.desktop-navigation :is(a, button):focus-visible { outline: none; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .desktop-navigation { gap: 5px; }
+  .desktop-navigation-link { padding: 0 10px; font-size: 12px; }
+  .desktop-navigation-contact { padding: 0 13px; font-size: 12px; gap: 8px; }
+}
+
+.mobile-menu-links .navigation-label-text { justify-content: flex-start; }

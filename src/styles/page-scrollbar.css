@@ -1,0 +1,12 @@
+/* Keep native scroll semantics, replacing only the desktop page's visual handle. */
+html[data-page-scrollbar] { scrollbar-width: none; scrollbar-gutter: auto; }
+html[data-page-scrollbar]::-webkit-scrollbar { display: none; width: 0; background: transparent; }
+.page-scrollbar { position: fixed; top: 8px; bottom: 8px; right: 0; width: 18px; z-index: 140; pointer-events: none; visibility: hidden; }
+.page-scrollbar-thumb { position: absolute; top: 0; left: 0; width: 18px; min-height: 44px; border-radius: 999px; background: transparent; border: 0; pointer-events: auto; touch-action: none; user-select: none; }
+.page-scrollbar-thumb::after { content: ''; position: absolute; top: 0; bottom: 0; right: 4px; width: 4px; border-radius: inherit; background: linear-gradient(180deg, rgb(255 255 255 / .55), rgb(232 240 248 / .24)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: .38; transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
+.page-scrollbar[data-scrolling='true'] .page-scrollbar-thumb::after { opacity: .76; }
+.page-scrollbar-thumb:hover::after, .page-scrollbar-thumb:focus-visible::after, html[data-scrollbar-dragging] .page-scrollbar-thumb::after { opacity: 1; transform: scaleX(1.5); }
+.page-scrollbar-thumb:focus-visible { outline: 1px solid rgb(255 255 255 / .65); outline-offset: 2px; }
+html[data-custom-cursor='true'] body [data-native-cursor], html[data-custom-cursor='true'] body [data-native-cursor] *, html[data-scrollbar-dragging] body, html[data-scrollbar-dragging] body * { cursor: default !important; }
+html[data-scrollbar-dragging] .custom-pointer { opacity: 0 !important; }
+@media (max-width: 767px), (pointer: coarse) { .page-scrollbar { display: none; } }

@@ -1,0 +1,26 @@
+/* Shared corner geometry; the hero media continues under About's cut-outs. */
+:root { --section-radius: clamp(32px, 2.5vw, 40px); --page-gutter: 24px; --hero-about-gap: 0px; }
+@media (min-width: 768px) { :root { --page-gutter: 48px; } }
+#home .hero-background-media { bottom: calc(-1 * (var(--hero-about-gap) + var(--section-radius))); overflow: hidden; }
+#about.about-rounded-section { margin-inline: calc(-1 * var(--page-gutter)); padding-inline: var(--page-gutter); padding-block: clamp(48px, 4.5vw, 64px) clamp(28px, 3vw, 44px); background: #000; z-index: 1; border-radius: var(--section-radius) var(--section-radius) 0 0; }
+@media (max-width: 767px) {
+  #about.about-rounded-section { padding-block-start: 28px; border-radius: 0; }
+  #pricing .pricing-background-media { border-radius: 0; }
+  #about.about-rounded-section > div:first-child > div > h2 { margin-bottom: 16px; }
+}
+#pricing.pricing-rounded-section { margin-inline: calc(-1 * var(--page-gutter)); padding-inline: var(--page-gutter); }
+#pricing .pricing-background-media { border-radius: 0 0 var(--section-radius) var(--section-radius); overflow: hidden; }
+.section-label, .section-label em { font-style: normal; }
+/* Large rounded surfaces share the section geometry; pills and circles keep their shape. */
+:root :is(.testimonial-card, .portfolio-cover) { border-radius: var(--section-radius); }
+/* Transparent track, softer thumb. The reserved gutter still prevents modal shifts. */
+html, .custom-scrollbar { scrollbar-color: rgb(255 255 255 / .22) transparent; scrollbar-width: thin; }
+body ::-webkit-scrollbar, html::-webkit-scrollbar { width: 5px; height: 5px; }
+body ::-webkit-scrollbar-track, html::-webkit-scrollbar-track { background: transparent; }
+body ::-webkit-scrollbar-thumb, html::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .22); border-radius: 999px; }
+body ::-webkit-scrollbar-thumb:hover, html::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / .4); }
+@supports selector(::-webkit-scrollbar) { html, .custom-scrollbar { scrollbar-width: auto; scrollbar-color: auto; } }
+@media (max-width: 767px) { html, .custom-scrollbar { scrollbar-width: none; } }
+
+.preloader-surface { border-radius: 0; transition: border-radius var(--motion-hover) var(--ease-out); }
+.preloader-surface[data-leaving='true'] { border-radius: 0 0 var(--section-radius) var(--section-radius); }

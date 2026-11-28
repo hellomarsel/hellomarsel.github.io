@@ -1,0 +1,235 @@
+.contact-section {
+  position: relative;
+  container-type: inline-size;
+  scroll-margin-top: 96px;
+}
+
+.contact-bento-block { margin-bottom: clamp(26px, 4vw, 48px); }
+.contact-section-label { margin-bottom: clamp(16px, 2vw, 24px); }
+
+.contact-bento {
+  --contact-columns: 3;
+  --contact-gap: clamp(8px, 1vw, 14px);
+  --contact-radius: 22px;
+  --contact-inset: clamp(15px, 2vw, 32px);
+  --contact-tile-stroke: rgb(255 255 255 / .12);
+  --contact-label-weight: 700;
+  display: grid;
+  grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
+  gap: var(--contact-gap);
+}
+
+.contact-tile {
+  min-width: 0;
+  border: 1px solid var(--contact-tile-stroke);
+  border-radius: var(--contact-radius);
+  background: var(--card-surface);
+}
+
+.contact-intro-tile {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 256px;
+  padding: max(18px, var(--contact-inset));
+  container-type: inline-size;
+  background: linear-gradient(180deg, rgb(5 13 25 / .52), rgb(5 13 25 / .64) 54%, rgb(5 13 25 / .91)),
+    #13243a url('/assets/contact/project-inquiries.jpg') center / cover no-repeat;
+}
+
+.contact-tile-label {
+  color: #fff;
+  font-size: clamp(16px, 1.65vw, 23px);
+  font-weight: var(--contact-label-weight);
+  letter-spacing: -.065em;
+  line-height: 1.1;
+}
+
+.contact-intro-copy { min-width: 0; }
+.contact-display {
+  margin: 0 0 clamp(16px, 1.6vw, 24px);
+  font-size: clamp(34px, 15cqi, 82px);
+  font-weight: var(--contact-label-weight);
+  letter-spacing: -.09em;
+  line-height: .98;
+}
+
+.contact-bento .contact-email-group > a { font-size: clamp(12px, 4.8cqi, 16px); }
+.contact-bento .contact-email-group a:focus-visible,
+.contact-bento .contact-email-options button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.contact-bento .contact-email-options { overflow: visible; }
+
+.contact-playground-tile {
+  grid-column: 1 / -1;
+  display: flex;
+  min-height: clamp(285px, 88cqi, 385px);
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 100%, #192330, #101214 74%);
+}
+
+.contact-playground-tile .contact-physics-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(194 215 246 / .18) .75px, transparent 1px) center / 16px 16px;
+  mask-image: linear-gradient(transparent 1%, #000 38%, #000 76%, transparent);
+}
+
+@property --contact-gradient-x {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --contact-gradient-y {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.contact-social-tile {
+  --contact-gradient-turn: calc(32deg * var(--contact-gradient-x, 0) + 16deg * var(--contact-gradient-y, 0));
+  --contact-stop-shift: calc(12% * var(--contact-gradient-x, 0) + 13% * var(--contact-gradient-y, 0));
+  --contact-origin-x: calc(38% * var(--contact-gradient-x, 0));
+  --contact-origin-y: calc(34% * var(--contact-gradient-y, 0));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  aspect-ratio: 1;
+  padding: var(--contact-inset);
+  border: 0;
+  overflow: clip;
+  color: #f4f6fa;
+  background-image: linear-gradient(to top, rgb(0 0 0 / .3), transparent 70%), var(--social-brand, none);
+  text-decoration: none;
+}
+
+.contact-social-tile[data-social='behance'] {
+  --social-brand: linear-gradient(calc(135deg + var(--contact-gradient-turn)), #1950ea, #162c78 calc(63% + var(--contact-stop-shift)), #131b42);
+}
+
+.contact-social-tile[data-social='dribbble'] {
+  --social-brand: linear-gradient(calc(145deg + var(--contact-gradient-turn)), #c54079, #8d2b58 calc(57% + var(--contact-stop-shift)), #48172f);
+}
+
+.contact-social-tile[data-social='telegram'] {
+  --social-brand: linear-gradient(calc(145deg + var(--contact-gradient-turn)), #1c96c8, #11678f calc(62% + var(--contact-stop-shift)), #113047);
+}
+
+.contact-social-tile[data-social='instagram'] {
+  --social-brand:
+    radial-gradient(ellipse at calc(100% + var(--contact-origin-x)) calc(100% + var(--contact-origin-y)), #e79b35, transparent 62%),
+    linear-gradient(calc(145deg + var(--contact-gradient-turn)), #553ab5 6%, #9a2b8b calc(47% + var(--contact-stop-shift)), #d34153 80%);
+}
+
+.contact-social-tile[data-social='x'] {
+  --social-brand: linear-gradient(calc(148deg + var(--contact-gradient-turn)), #2088cb, #175d99 calc(53% + var(--contact-stop-shift)), #14304f);
+}
+
+.contact-social-tile[data-social='threads'] {
+  --social-brand: linear-gradient(calc(145deg + var(--contact-gradient-turn)), #45464b, #252629 calc(48% + var(--contact-stop-shift)), #111113);
+}
+
+.contact-social-tile[data-social='tiktok'] {
+  /* Keep the radius fixed so each color retains its reach as its center moves. */
+  --tiktok-sweep: calc(14% * var(--contact-gradient-x, 0));
+  --tiktok-rise: calc(16% * var(--contact-gradient-y, 0));
+  --social-brand:
+    radial-gradient(ellipse 140% 140% at var(--tiktok-sweep) var(--tiktok-rise), #137b80, transparent 65%),
+    radial-gradient(ellipse 138% 138% at calc(100% - var(--tiktok-sweep)) calc(90% + var(--tiktok-rise)), #982042, transparent 67%),
+    linear-gradient(145deg, #191b24, #140e17);
+}
+
+.contact-social-tile[data-social='youtube'] {
+  --social-brand: linear-gradient(calc(145deg + var(--contact-gradient-turn)), #d72436, #94192b calc(58% + var(--contact-stop-shift)), #500f20);
+}
+
+.contact-social-mark { display: grid; place-items: center; width: max-content; }
+.contact-social-mark img { filter: brightness(0) invert(1); }
+.contact-social-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(21px, 2.1vw, 36px);
+  font-weight: 550;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+}
+
+.contact-social-arrow {
+  position: absolute;
+  top: var(--contact-inset);
+  right: var(--contact-inset);
+  opacity: .55;
+  transition: opacity .24s var(--ease-out);
+}
+
+.contact-social-tile:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.contact-social-tile:focus-visible .contact-social-arrow { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-social-tile:hover .contact-social-arrow { opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  .contact-section { scroll-margin-top: 32px; }
+  .contact-bento { --contact-radius: 21px; --contact-inset: clamp(10px, 3.2vw, 16px); }
+  .contact-intro-tile { position: relative; min-height: 260px; padding: 22px 20px 20px; gap: 40px; border: 0; border-radius: var(--contact-radius); overflow: hidden; }
+  .contact-intro-copy { margin-top: 0; }
+  .contact-intro-tile .contact-display { font-size: clamp(32px, 12.5cqi, 44px); line-height: 1.02; margin-bottom: 22px; }
+  .contact-email-mobile { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .contact-bento .contact-email-mobile > a { flex: 1; min-width: 0; padding: 12px 14px; min-height: 48px; font-size: 12px; justify-content: space-between; }
+  .contact-email-mobile-copy { --control-height: 34px; position: absolute; top: 14px; right: 15px; border-color: transparent; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .contact-bento[data-full-layout='true'] [data-social='behance'] { grid-column: span 2; aspect-ratio: auto; }
+  .contact-social-name { font-size: clamp(14px, 4.55vw, 19px); }
+  .contact-social-arrow { width: 14px; height: 14px; }
+}
+
+@media (min-width: 768px) {
+  .contact-bento { --contact-columns: 4; }
+  .contact-bento[data-full-layout='true'] {
+    /* Match each row to a column after subtracting the shared gutters. */
+    --contact-cell: calc((100cqi - (var(--contact-columns) - 1) * var(--contact-gap)) / var(--contact-columns));
+    grid-auto-rows: var(--contact-cell);
+    grid-template-areas:
+      'intro intro behance dribbble'
+      'intro intro instagram telegram'
+      'x threads playground playground'
+      'tiktok youtube playground playground';
+  }
+
+  .contact-bento[data-full-layout='true'] .contact-intro-tile { grid-area: intro; min-height: 0; }
+  .contact-bento[data-full-layout='true'] .contact-playground-tile { grid-area: playground; min-height: 0; }
+  .contact-bento[data-full-layout='true'] .contact-social-tile { aspect-ratio: auto; }
+  .contact-bento[data-full-layout='true'] [data-social='behance'] { grid-area: behance; }
+  .contact-bento[data-full-layout='true'] [data-social='dribbble'] { grid-area: dribbble; }
+  .contact-bento[data-full-layout='true'] [data-social='instagram'] { grid-area: instagram; }
+  .contact-bento[data-full-layout='true'] [data-social='telegram'] { grid-area: telegram; }
+  .contact-bento[data-full-layout='true'] [data-social='x'] { grid-area: x; }
+  .contact-bento[data-full-layout='true'] [data-social='threads'] { grid-area: threads; }
+  .contact-bento[data-full-layout='true'] [data-social='tiktok'] { grid-area: tiktok; }
+  .contact-bento[data-full-layout='true'] [data-social='youtube'] { grid-area: youtube; }
+}
+
+@media (min-width: 1024px) {
+  .contact-bento[data-full-layout='true'] {
+    --contact-columns: 6;
+    grid-template-areas:
+      'intro intro behance behance dribbble instagram'
+      'intro intro telegram telegram playground playground'
+      'x threads tiktok youtube playground playground';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-social-tile, .contact-social-arrow { transition: none; }
+}

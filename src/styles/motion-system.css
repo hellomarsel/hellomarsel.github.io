@@ -1,0 +1,55 @@
+/* Shared with src/lib/motion.ts. Reload the page after changing tokens. */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-loader: cubic-bezier(.4, 0, .2, 1);
+  --motion-hover: 300ms;
+  --motion-cursor: 200ms;
+  --motion-reveal: 800ms;
+  --motion-dialog: 600ms;
+  --motion-close: 400ms;
+  --motion-accordion: 520ms;
+  --motion-language: 350ms;
+  --motion-stagger: 90ms;
+  --motion-anchor-min: 800ms;
+  --motion-anchor-max: 1400ms;
+  --motion-loader-min: 2500ms;
+  --motion-loader-limit: 8000ms;
+  --motion-loader-exit: 1200ms;
+  --motion-overview: 1800ms;
+  --motion-counter: 1800ms;
+  --motion-counter-gap: 160ms;
+  --motion-navigation: 240ms;
+  --motion-navigation-language: 500ms;
+}
+.heading-line--mask { clip-path: inset(-.14em -.18em -.18em -.18em); }
+.heading-line-ink { display: block; }
+.about-stat-value { display: block; line-height: 1.25; }
+.stat-counter { position: relative; display: inline-flex; align-items: flex-start; vertical-align: top; height: 1.25em; line-height: 1.25; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.about-stat-label { padding-inline-start: .2em; }
+.stat-counter-measure { visibility: hidden; }
+/* One clipped window per digit; the complete line reserves the same height as its rows. */
+.stat-counter-digit { position: relative; display: block; flex: 0 0 1ch; width: 1ch; height: 1.25em; overflow: hidden; letter-spacing: 0; }
+.stat-counter-digit + .stat-counter-digit { margin-inline-start: -.065em; }
+.stat-counter-reel { position: absolute; inset-inline: 0; top: 0; text-align: center; }
+.stat-counter-reel > span { display: block; height: 1.25em; line-height: 1.25em; }
+.stat-counter-symbol { position: relative; letter-spacing: 0; }
+.stat-counter-symbol > :not(.stat-counter-measure) { position: absolute; inset: 0; text-align: center; }
+.coffee-counter { position: relative; display: inline-block; width: 3ch; height: 1.25em; letter-spacing: 0; }
+.coffee-counter-numbers, .coffee-counter-infinity { position: absolute; inset: 0; display: block; }
+.coffee-counter-numbers { overflow: hidden; }
+.coffee-counter-infinity { text-align: center; }
+.coffee-counter-smoke { position: absolute; left: 50%; bottom: calc(100% - .45em); width: 1.65em; height: 1.55em; translate: -50% 0; overflow: visible; pointer-events: none; filter: blur(1.5px); }
+.site-button { transition: background var(--motion-hover) var(--ease-out), color var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out); }
+:is(a, button, [role='button'], [tabindex='0']):focus-visible { outline: 2px solid rgb(255 255 255 / .65); outline-offset: 4px; }
+body :is(.desktop-navigation, .mobile-navigation) :is(a, button):focus-visible, body .portfolio-frame:focus-visible, body [data-price-card]:focus-visible { outline: 2px solid rgb(255 255 255 / .65); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.accordion-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--motion-accordion) var(--ease-in-out); }
+.accordion-reveal[data-open='true'] { grid-template-rows: 1fr; }
+.accordion-reveal-clip { min-height: 0; overflow: hidden; }
+.accordion-reveal-clip { contain: paint; }
+.testimonial-shade { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; background: #000; }
+@media (max-width: 767px) { .testimonial-card { box-shadow: 0 16px 30px -16px rgb(0 0 0 / .6); } }

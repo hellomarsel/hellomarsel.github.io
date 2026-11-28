@@ -1,0 +1,15 @@
+.folder-original-texture { background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(255 255 255 / .4) 2px 3px); }
+[data-price-card], [data-price-card]:focus-visible { outline: none; }
+.folder-open-hint { align-items: center; gap: 14px; color: #fff; font-size: 12px; font-weight: 500; letter-spacing: .025em; }
+.folder-hint-line { width: 24px; height: 1px; background: currentColor; opacity: .35; }
+
+@media (max-width: 767px) {
+  .pricing-folder-wrapper { width: 100%; padding-block: 8px 28px; margin-top: -20px; }
+  .pricing-folder-target { width: min(100%, 334px); height: 262px; }
+  .pricing-folder-body { width: min(100%, 296px); height: auto; aspect-ratio: 480 / 340; }
+  .folder-paper-card { top: 11.765%; width: 50%; height: 51.765%; padding: 13px; border-radius: 7px; }
+  .folder-inner-sheet { bottom: 2px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+  .folder-back { clip-path: inset(-12px 0 4px round 0 0 24px 24px); }
+  .pricing-folder-body .folder-original-texture { background: none; }
+  .pricing-folder-body .folder-ground-shadow { filter: blur(12px); }
+}

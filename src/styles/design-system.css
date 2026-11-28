@@ -1,0 +1,128 @@
+/* Keep the standard declaration last so CSS optimization preserves both browser variants. */
+/* Shared scale: compact project-gallery controls, consistent section rhythm. */
+:root {
+  --section-space: clamp(88px, 9vw, 128px);
+  --heading-space: clamp(32px, 4vw, 48px);
+  --heading-line-height: 1.08;
+  --control-height: 40px;
+  --control-stroke: rgb(255 255 255 / .17);
+  --control-stroke-neutral: rgb(255 255 255 / .17);
+  --surface-rgb: 16 16 16;
+  --card-surface: rgb(var(--surface-rgb));
+  --overlay-surface: rgb(var(--surface-rgb) / .92);
+  --overlay-toolbar-shade: linear-gradient(to bottom, rgb(var(--surface-rgb) / .98), rgb(var(--surface-rgb) / .78) 48%, rgb(var(--surface-rgb) / 0));
+  --overlay-controls-top: calc(24px + env(safe-area-inset-top));
+  --panel-surface: rgb(var(--surface-rgb) / .56);
+  --panel-active-surface: rgb(255 255 255 / .055);
+  --field-surface: var(--panel-surface);
+  --field-focus-surface: var(--panel-active-surface);
+  --interface-surface: rgb(var(--surface-rgb) / .52);
+  --interface-blur: blur(28px) saturate(150%);
+  --motion-ease: var(--ease-out);
+}
+.site-section { margin-bottom: var(--section-space); padding-top: 32px; scroll-margin-top: 96px; }
+.section-heading { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 780px; margin: 0 auto var(--heading-space); gap: 20px; padding-inline: 8px; }
+.section-label { font-size: 10px; line-height: 1.4; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #999; }
+.section-title { font-size: clamp(32px, 4.4vw, 56px); font-weight: 700; letter-spacing: -.09em; line-height: var(--heading-line-height); text-wrap: balance; }
+.section-description { max-width: 560px; font-size: 16px; font-weight: 400; line-height: 1.65; color: #aaa; text-wrap: pretty; }
+.hero-description { font-size: 16px; font-weight: 400; line-height: 1.65; }
+.site-button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: var(--control-height); padding: 9px 16px; border: 1px solid var(--control-stroke); border-radius: 999px; background: var(--interface-surface); -webkit-backdrop-filter: var(--interface-blur); backdrop-filter: var(--interface-blur); color: #fff; font: 400 12px/20px 'Inter', sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; text-decoration: none; flex-shrink: 0; transition: background .28s ease, color .28s ease, border-color .28s ease; }
+.site-button:hover { color: #111; background: #fff; border-color: #fff; }
+.site-button--filled { background: #f3f1ed; border-color: #f3f1ed; color: #151515; }
+.site-button--filled:hover { background: #fff; border-color: #fff; }
+.site-button--icon { width: var(--control-height); height: var(--control-height); padding: 0; }
+.site-button > svg, .site-button > img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+.site-button:disabled { opacity: .35; }
+.site-button:focus-visible { outline: none; border-color: #ffffff80; }
+.hero-actions { --control-stroke: rgb(206 228 255 / .28); gap: 12px; }
+.site-button--glass { background: var(--interface-surface); -webkit-backdrop-filter: var(--interface-blur); backdrop-filter: var(--interface-blur); }
+.site-button--glass:hover { background: #fff; color: #111; border-color: #fff; }
+.contact-email-group > .site-button--filled { background: #fff; border-color: #fff; color: #111; }
+.contact-email-group > .site-button--filled:hover { background: #000; border-color: var(--control-stroke); color: #fff; }
+.site-button--large { --control-height: 56px; padding: 15px 24px; font-size: 16px; line-height: 24px; gap: 12px; }
+.site-button--large.site-button--icon { padding: 0; }
+.site-button--large > svg { width: 20px; height: 20px; }
+#pricing.site-section { padding-block: 64px; }
+#about .section-title { margin-bottom: 24px; }
+#about .section-title em { margin-inline-start: .1em; }
+#about .section-description { max-width: none; }
+#about .about-description { text-wrap: balance; }
+.about-quote { position: relative; max-width: 480px; margin-inline: auto; padding: 12px 32px; text-align: center; }
+.about-quote-text { font-size: 16px; line-height: 1.65; font-weight: 300; font-style: italic; color: #aaa; }
+.about-quote-mark { position: absolute; width: 16px; height: 30px; font: 400 30px/1 Georgia, serif; color: rgb(255 255 255 / .2); user-select: none; }
+.about-quote-opening { top: 0; left: 0; }
+.about-quote-closing { bottom: 0; right: 0; }
+@media (min-width: 640px) { .about-quote-text { font-size: 18px; } }
+@media (min-width: 1280px) { .about-quote-text { font-size: 20px; } }
+@media (max-width: 767px) {
+  .about-quote { width: 100%; max-width: 370px; padding: 12px 18px; }
+  .about-quote-text { font-size: 15px; line-height: 1.6; text-wrap: balance; }
+  .about-quote-text > span { display: inline; }
+  .about-quote-mark { width: 12px; height: 23px; font-size: 24px; }
+}
+.faq-question { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; font-weight: 700; letter-spacing: -.09em; }
+.modal-heading { font-size: clamp(36px, 5.5vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -.09em; margin-bottom: 24px; }
+.modal-toolbar { gap: 12px; }
+.contact-email-group { width: fit-content; max-width: 100%; }
+.contact-email-options { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 5px; width: max-content; max-width: 100%; padding-block: 14px 11px; margin-bottom: -11px; color: #ddd; font-size: 12px; line-height: 20px; visibility: hidden; transition: visibility 260ms; }
+.contact-email-hint { color: #dce3ed; }
+/* The whole help row, including the space above and below it, holds the reveal. */
+.contact-email-options button { display: inline-flex; align-items: center; padding-bottom: 11px; margin-bottom: -11px; transition: color 180ms var(--ease-out); }
+.contact-email-copy-content { display: inline-flex; align-items: center; gap: 6px; opacity: 0; transform: translateY(8px); transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out); }
+.contact-email-copy-content > svg { flex: none; color: inherit; }
+.contact-email-copy-label { position: relative; display: inline-flex; overflow: hidden; text-align: left; }
+.contact-email-copy-text { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / .25); }
+.contact-email-group:has(> a:hover) .contact-email-options, .contact-email-options:hover, .contact-email-group:has(:focus-visible) .contact-email-options { visibility: visible; }
+.contact-email-group:has(> a:hover) .contact-email-copy-content, .contact-email-options:hover .contact-email-copy-content, .contact-email-group:has(:focus-visible) .contact-email-copy-content { opacity: 1; transform: none; }
+.contact-email-options button:hover { color: #fff; }
+@media (hover: none), (pointer: coarse) { .contact-email-options { visibility: visible; } .contact-email-copy-content { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .contact-email-options, .contact-email-copy-content { transition: none; transform: none; } }
+.testimonial-card { background: var(--card-surface); }
+@media (max-width: 767px) {
+  .site-section { padding-top: 24px; scroll-margin-top: 80px; }
+  #pricing.site-section { padding-block: 40px; }
+  .modal-toolbar { gap: 8px; }
+}
+@media (pointer: coarse) { :root { --control-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .site-button { transition: none; } }
+
+
+.modal-toolbar > div { background: var(--interface-surface); border-color: var(--control-stroke); -webkit-backdrop-filter: var(--interface-blur); backdrop-filter: var(--interface-blur); }
+
+
+.heading-line { display: block; white-space: nowrap; }
+.heading-line--wrap { white-space: normal; }
+.heading-line em { font-weight: inherit; }
+#testimonials .section-title { font-size: clamp(27px, 4.4vw, 56px); }
+@media (max-width: 600px) {
+  #testimonials .section-title { font-size: clamp(24px, 5.7vw, 32px); }
+}
+
+@media (max-width: 767px) {
+  .section-title { font-size: clamp(38px, 10.3vw, 44px); }
+  #testimonials .section-title { font-size: clamp(30px, 8.8vw, 38px); }
+  :root { --section-space: 108px; }
+  .site-section { padding-top: 24px; }
+  .section-heading { gap: 22px; margin-bottom: 48px; }
+  .section-description { font-size: 15px; line-height: 1.65; max-width: 32ch; }
+  .hero-description { font-size: 15px; }
+  [data-app-wrapper] > main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  #about .rounded-full.max-w-\[340px\] { max-width: 292px; }
+  .site-button { font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: -.015em; }
+  .site-button--large { --control-height: 52px; min-height: 52px; padding: 14px 22px; font-size: 15px; line-height: 22px; gap: 10px; }
+  .site-button--large > svg { width: 18px; height: 18px; }
+  .hero-actions .site-button--large { --control-height: 52px; }
+  #contact .contact-email-group { width: 100%; }
+  #contact .contact-email-group > a { width: 100%; justify-content: space-between; }
+  #contact .contact-email-options { padding-top: 12px; }
+  #contact .contact-email-options::before { height: 12px; }
+}
+
+.heading-composition { display: block; max-width: 100%; }
+.section-heading .section-title { width: 100%; }
+
+/* Exiting price overlays must not intercept the page's wheel/touch events. */
+.price-dialog[inert], .price-dialog[inert] * { pointer-events: none !important; }
+
+.site-button { transition: background .22s var(--motion-ease), color .22s var(--motion-ease), border-color .22s var(--motion-ease); }
+@media (prefers-reduced-motion: reduce) { .site-button { transition: none; } .mobile-navigation-shell { transition: none !important; } }

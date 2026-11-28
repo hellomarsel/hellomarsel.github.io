@@ -1,0 +1,15 @@
+.experience-preview-surface {
+  --experience-preview-size: 300px;
+  position: fixed;
+  z-index: 999;
+  top: calc(var(--experience-preview-size) / -2);
+  left: calc(var(--experience-preview-size) / -2);
+  width: var(--experience-preview-size);
+  height: var(--experience-preview-size);
+  max-width: none;
+  background: #000;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+@media (min-width: 1280px) { .experience-preview-surface { --experience-preview-size: 360px; } }

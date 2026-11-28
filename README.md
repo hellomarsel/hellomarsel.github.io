@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/materials/banner-ceo.png" alt="MarselSpace Banner" width="100%" />
+  <img src="public/assets/brand/social-preview.png" alt="MarselSpace Banner" width="100%" />
 
   # Hello, I'm Marsel! 👋 | Привет, я Марсель! 👋
 
@@ -18,7 +18,7 @@
 ### Мой стек и инструменты:
 - **Дизайн:** Figma, Adobe Creative Suite (Photoshop, Illustrator)
 - **Фронтенд:** React, TypeScript, Tailwind CSS, Vite, Framer Motion
-- **Бэкенд:** Node.js, Express, Firebase (Firestore)
+- **Данные и формы:** Firebase (Firestore, Auth), Formspree
 
 ### 💼 Мои услуги
 1. **Graphic Design & Branding:** Логотипы, фирменный стиль, презентации и принты.
@@ -34,7 +34,7 @@ From logos and complex branding to fully interactive websites and UI/UX interfac
 ### My Stack & Tools:
 - **Design:** Figma, Adobe Creative Suite (Photoshop, Illustrator)
 - **Frontend:** React, TypeScript, Tailwind CSS, Vite, Framer Motion
-- **Backend:** Node.js, Express, Firebase (Firestore)
+- **Data & Forms:** Firebase (Firestore, Auth), Formspree
 
 ### 💼 My Services
 1. **Graphic Design & Branding:** Logos, corporate identity, presentations, and print materials.
@@ -44,16 +44,17 @@ From logos and complex branding to fully interactive websites and UI/UX interfac
 ---
 
 ## 🛠 О проекте / About the Project (Portfolio Codebase)
+
+Структура папок, правила именования материалов и запуск проекта описаны в [docs/project-structure.md](docs/project-structure.md). Список исходно отсутствующих картинок — в [docs/missing-assets.md](docs/missing-assets.md).
+
+Локальный запуск: `npm ci`, затем `npm run dev`. Сборка: `npm run build`. Проверка путей: `npm run check:assets`.
+
 Этот репозиторий содержит исходный код моего личного сайта-портфолио. / This repository contains the source code of my personal portfolio website.
 Сайт спроектирован с упором на эстетику, производительность и безопасность: / The site is designed with a focus on aesthetics, performance, and security:
 
 - **Плавные анимации / Smooth Animations:** Использование библиотеки `motion/react` и кастомного скролла (Lenis). / Powered by `motion/react` and custom scroll (Lenis).
 - **Многоязычность / Multilingual:** Нативная поддержка RU / EN. / Native RU / EN support.
-- **Безопасная архитектура / Secure Architecture:** 
-  - Backend on Express (`server.ts`).
-  - Spam protection (Honeypot) & Rate Limiting.
-  - Integration with **Telegram Bot API** for instant notifications.
-  - Persistent lead storage in **Firebase Firestore** with robust Security Rules.
+- **Данные и формы / Data & Forms:** проекты и авторизация — Firebase; форма заявки — Formspree. / Firebase powers projects and authentication; Formspree handles contact requests.
 
 ---
 
